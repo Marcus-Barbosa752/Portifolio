@@ -1,6 +1,4 @@
 {
-  "routes": [
-    { "src": "/api/(.*)", "dest": "/api/$1.py" },
-    { "src": "/(.*)", "dest": "/Index.html" }
-  ]
+  "cleanUrls": true,
+  "trailingSlash": false
 }
