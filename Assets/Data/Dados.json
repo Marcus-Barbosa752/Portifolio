@@ -5,37 +5,37 @@
                 "Titulo": "Bem-vindo ao Meu Portfólio",
                 "Descricao": "Aqui você encontra meus projetos e habilidades.",
                 "Acesso": "https://meuportfolio.com",
-                "Imagem": "assets/Images/Banner/Banner_Um.jpg"
+                "Imagem": "Assets/Images/Banner/Banner_Um.jpg"
             },
             {
                 "Titulo": "Sobre Mim",
                 "Descricao": "Sou um desenvolvedor apaixonado por tecnologia.",
                 "Acesso": "https://meuportfolio.com/sobre",
-                "Imagem": "assets/Images/Banner/Banner_Dois.jpg"
+                "Imagem": "Assets/Images/Banner/Banner_Dois.jpg"
             },
             {
                 "Titulo": "Contato",
                 "Descricao": "Entre em contato comigo para oportunidades.",
                 "Acesso": "https://meuportfolio.com/contato",
-                "Imagem": "assets/Images/Banner/Banner_Trez.jpg"
+                "Imagem": "Assets/Images/Banner/Banner_Trez.jpg"
             },
             {
                 "Titulo": "Habilidades",
                 "Descricao": "Conheça minhas habilidades técnicas.",
                 "Acesso": "https://meuportfolio.com/habilidades",
-                "Imagem": "assets/Images/Banner/Banner_Quatro.jpg"
+                "Imagem": "Assets/Images/Banner/Banner_Quatro.jpg"
             },
             {
                 "Titulo": "Projetos",
                 "Descricao": "Veja alguns dos meus projetos recentes.",
                 "Acesso": "https://meuportfolio.com/projetos",
-                "Imagem": "assets/Images/Banner/Banner_Cinco.jpg"
+                "Imagem": "Assets/Images/Banner/Banner_Cinco.jpg"
             },
             {
                 "Titulo": "Blog",
                 "Descricao": "Leia meus artigos sobre desenvolvimento.",
                 "Acesso": "https://meuportfolio.com/blog",
-                "Imagem": "assets/Images/Banner/Banner_Seis.jpeg"
+                "Imagem": "Assets/Images/Banner/Banner_Seis.jpeg"
             }
         ]
     },
@@ -43,7 +43,7 @@
         "Projetos": [
             {
                 "Nome": "Terminal de linguaagens",
-                "Image": "assets/Images/Projetos/Terminal_Card.png",
+                "Image": "Assets/Images/Projetos/Terminal_Card.png",
                 "Descricao": "Você pode digitar ou colocar no modo automatico para ver os codigos aparecerem. Você pode escolher qual linguagem deseja codificar",
                 "Link": "https://marcus-barbosa752.github.io/Terminal/",
                 "IsGitHub": true,
@@ -51,7 +51,7 @@
             },
             {
                 "Nome": "Projeto B",
-                "Image": "assets/Images/Banner/Banner_Dois.jpg",
+                "Image": "Assets/Images/Banner/Banner_Dois.jpg",
                 "Descricao": "Descrição do Projeto B",
                 "Link": "http://projeto-b.com",
                 "IsGitHub": false,
@@ -59,7 +59,7 @@
             },
             {
                 "Nome": "Projeto C",
-                "Image": "assets/Images/Banner/Banner_Trez.jpg",
+                "Image": "Assets/Images/Banner/Banner_Trez.jpg",
                 "Descricao": "Descrição do Projeto C",
                 "Link": "http://projeto-c.com",
                 "IsGitHub": true,
@@ -67,7 +67,7 @@
             },
             {
                 "Nome": "Projeto D",
-                "Image": "assets/Images/Banner/Banner_Quatro.jpg",
+                "Image": "Assets/Images/Banner/Banner_Quatro.jpg",
                 "Descricao": "Descrição do Projeto D",
                 "Link": "http://projeto-d.com",
                 "IsGitHub": false,
@@ -75,7 +75,7 @@
             },
             {
                 "Nome": "Projeto E",
-                "Image": "assets/Images/Banner/Banner_Cinco.jpg",
+                "Image": "Assets/Images/Banner/Banner_Cinco.jpg",
                 "Descricao": "Descrição do Projeto E",
                 "Link": "http://projeto-e.com",
                 "IsGitHub": true,
@@ -83,7 +83,7 @@
             },
             {
                 "Nome": "Projeto F",
-                "Image": "assets/Images/Banner/Banner_Seis.jpeg",
+                "Image": "Assets/Images/Banner/Banner_Seis.jpeg",
                 "Descricao": "Descrição do Projeto F",
                 "Link": "http://projeto-f.com",
                 "IsGitHub": false,
@@ -94,7 +94,7 @@
     {
         "Python": [
             {
-                "Image": "assets/Images/Banner/Banner_Seis.jpeg",
+                "Image": "Assets/Images/Banner/Banner_Seis.jpeg",
                 "Titulo": "Python teste",
                 "Link": "https://www.google.com"
             }
@@ -104,19 +104,19 @@
         "Servicos": {
             "WebdesignAndPrototipagem": [
                 {
-                    "Capa": "assets/Images/E-commerce.jpeg",
+                    "Capa": "Assets/Images/E-commerce.jpeg",
                     "Titulo": "E-commerce",
                     "Sobre": "Loja virtual moderna, segura e integrada para você vender a qualquer hora, em qualquer lugar.",
                     "Link": "index.html"
                 },
                 {
-                    "Capa": "assets/Images/Jogos.jpeg",
+                    "Capa": "Assets/Images/Jogos.jpeg",
                     "Titulo": "Jogos",
                     "Sobre": "Transforme sua ideia em um jogo inesquecível! Criamos experiências interativas com gráficos imersivos.",
                     "Link": "index.html"
                 },
                 {
-                    "Capa": "assets/Images/Analise_De_Dados.jpeg",
+                    "Capa": "Assets/Images/Analise_De_Dados.jpeg",
                     "Titulo": "Análise de Dados",
                     "Sobre": "Coletamos, organizamos e interpretamos dados para gerar insights que impulsionam decisões estratégicas e resultados.",
                     "Link": "index.html"
@@ -124,13 +124,13 @@
             ],
             "Sistemas": [
                 {
-                    "Capa": "assets/Images/E-commerce.jpeg",
+                    "Capa": "Assets/Images/E-commerce.jpeg",
                     "Titulo": "E-commerce",
                     "Sobre": "Loja virtual moderna, segura e integrada para você vender a qualquer hora, em qualquer lugar.",
                     "Link": "index.html"
                 },
                 {
-                    "Capa": "assets/Images/Analise_De_Dados.jpeg",
+                    "Capa": "Assets/Images/Analise_De_Dados.jpeg",
                     "Titulo": "Análise de Dados",
                     "Sobre": "Coletamos, organizamos e interpretamos dados para gerar insights que impulsionam decisões estratégicas e resultados.",
                     "Link": "index.html"
