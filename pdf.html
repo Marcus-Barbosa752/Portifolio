@@ -39,7 +39,7 @@
 
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js"
-        const url = "Assets/Portifolio/curriculo_marcus_barbosa_ptbr.pdf"
+        const url = "assets/documents/curriculo_marcus_barbosa_ptbr.pdf"
 
         const canvas = document.getElementById("pdf-canvas")
         const ctx = canvas.getContext("2d")
@@ -52,6 +52,9 @@
 
                 page.render({ canvasContext: ctx, viewport: viewport })
             })
+        }).catch(error => {
+            console.error("Não foi possível carregar o currículo:", error)
+            document.body.textContent = "Não foi possível carregar o currículo."
         })
     </script>
 </body>
