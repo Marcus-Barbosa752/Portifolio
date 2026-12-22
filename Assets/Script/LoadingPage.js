@@ -1,27 +1,19 @@
-const WindowLoading = document.getElementById('WindowLoading')
-const SpanLoadingPage = document.getElementById('SpanLoadingPage')
+document.addEventListener("DOMContentLoaded", () => {
+    const overlay = document.getElementById("WindowLoading")
+    const counter = document.getElementById("SpanLoadingPage")
+    if (!overlay || !counter) return
 
-let CountLoadingPage = 0
-let Intervalo = undefined
-const FormatTimeLoadingPage = Time => {
-    if (Time < 10) Time = `00${Time}`
-    if (Time >= 10 && Time < 100) Time = `0${Time}`
+    let progress = 0
+    const interval = window.setInterval(() => {
+        progress = Math.min(progress + 4, 100)
+        counter.textContent = `${String(progress).padStart(3, "0")}%`
 
-    return Time
-}
-
-Intervalo = setInterval(() => {
-    CountLoadingPage++
-
-    if (CountLoadingPage >= 100) {
-        CountLoadingPage = 100
-        setTimeout(() => {
-            CountLoadingPage = 0
-            Intervalo = undefined
-            WindowLoading.style.display = 'none'
-            clearInterval(Intervalo)
-        }, 500)
-    }
-
-    SpanLoadingPage.textContent = `${FormatTimeLoadingPage(CountLoadingPage)}%`
-}, 50)
+        if (progress >= 100) {
+            window.clearInterval(interval)
+            window.setTimeout(() => {
+                overlay.classList.add("LoadingPageHidden")
+                window.setTimeout(() => overlay.remove(), 350)
+            }, 120)
+        }
+    }, 25)
+})
