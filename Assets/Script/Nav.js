@@ -1,184 +1,87 @@
-'use strict'
+"use strict"
 
-// ====== Elements ======
-const SessaoHabilidades = document.getElementById('SessaoHabilidades')
-const SessaoPerfil = document.getElementById('SessaoPerfil')
-const SessaoServico = document.getElementById('SessaoServico')
-
-const SessionIndicator = document.getElementById('SessionIndicator')
-const IndicatorSessionMobile = document.getElementById('IndicatorSessionMobile')
-
-const LiHome = document.getElementById('LiHome')
-const LiHabilidades = document.getElementById('LiHabilidades')
-const LiPerfil = document.getElementById('LiPerfil')
-
-const BtnMenu = document.getElementById('BtnMenu')
-const BtnServicos = document.getElementById('BtnServicos')
-
-const SpanOpenMenuDois = document.getElementById('SpanOpenMenuDois')
-const SpanOpenMenuUm = document.getElementById('SpanOpenMenuUm')
-
-// Mobile menu buttons
-const BtnPaginaInicialMobile = document.getElementById('BtnPaginaInicialMobile')
-const BtnHablilidadesMobile = document.getElementById('BtnHablilidadesMobile')
-const BtnPerfilMobile = document.getElementById('BtnPerfilMobile')
-const BtnOpenServicosMobile = document.getElementById('BtnOpenServicosMobile')
-const MenuFloatMobile = document.getElementById('MenuFloatMobile')
-
-// ====== Menu map (posições e larguras / top para mobile) ======
-const MENU = {
-    home: { left: 0, width: 130, top: 45, section: 'home' },
-    habilidades: { left: 148, width: 118, top: 100, section: 'habilidades' },
-    perfil: { left: 285, width: 66, top: 153, section: 'perfil' }
-}
-
-// ====== Estado do indicador ======
-let currentIndicator = { left: MENU.home.left, width: MENU.home.width, top: MENU.home.top }
-let serviceOpen = false
-
-// ====== Função de animação ======
-function animateIndicator(indicator, props) {
-    if (!indicator) return
-
-    Object.keys(props).forEach(key => {
-        indicator.style[key] = props[key]
-    })
-}
-
-// ====== Alterna sessões ======
-function toggleSection(key) {
-    SessaoPerfil.classList.remove('OpenSection')
-    SessaoHabilidades.classList.remove('OpenSection')
-    SessaoServico.classList.remove('OpenSection')
-
-    serviceOpen = false
-    document.body.style.overflow = 'hidden'
-
-    switch (key) {
-        case 'habilidades':
-            SessaoHabilidades.classList.add('OpenSection')
-            break
-
-        case 'perfil':
-            SessaoPerfil.classList.add('OpenSection')
-            break
-
-        case 'servicos':
-            SessaoServico.classList.add('OpenSection')
-            serviceOpen = true
-
-            animateIndicator(SessionIndicator, { width: '0px' })
-            animateIndicator(IndicatorSessionMobile, { top: `${currentIndicator.top}px`, height: '1px' })
-            return
-
-        case 'home':
-        default:
-            document.body.style.overflowY = 'auto'
-            break
+document.addEventListener("DOMContentLoaded", () => {
+    const $ = id => document.getElementById(id)
+    const sections = {
+        home: null,
+        habilidades: $("SessaoHabilidades"),
+        perfil: $("SessaoPerfil"),
+        servicos: $("SessaoServico")
     }
 
-    // Atualiza indicadores desktop + mobile
-    animateIndicator(SessionIndicator, {
-        left: `${currentIndicator.left}px`,
-        width: `${currentIndicator.width}px`
-    })
+    const desktopIndicator = $("SessionIndicator")
+    const mobileIndicator = $("IndicatorSessionMobile")
+    const mobileMenu = $("MenuFloatMobile")
+    const menuButton = $("BtnMenu")
 
-    animateIndicator(IndicatorSessionMobile, {
-        top: `${currentIndicator.top}px`,
-        height: '1px'
-    })
-}
-
-// ====== Configura eventos do indicador (desktop + mobile) ======
-function setIndicatorEvents(element, key) {
-    if (!element || !MENU[key]) return
-    const { left, width, top } = MENU[key]
-
-    element.addEventListener('mouseover', () => {
-        if (serviceOpen) return
-
-        animateIndicator(SessionIndicator, { left: `${left}px`, width: `${width}px` })
-        animateIndicator(IndicatorSessionMobile, { top: `${top}px`, height: '1px' })
-    })
-
-    element.addEventListener('mouseleave', () => {
-        if (serviceOpen) return
-
-        animateIndicator(SessionIndicator, { left: `${currentIndicator.left}px`, width: `${currentIndicator.width}px` })
-        animateIndicator(IndicatorSessionMobile, { top: `${currentIndicator.top}px`, height: '1px' })
-    })
-
-    element.addEventListener('click', () => {
-        currentIndicator = { left, width, top }
-        toggleSection(key)
-    })
-}
-
-// Bind desktop
-setIndicatorEvents(LiHome, 'home')
-setIndicatorEvents(LiHabilidades, 'habilidades')
-setIndicatorEvents(LiPerfil, 'perfil')
-
-// Botão Serviços
-BtnServicos?.addEventListener('click', () => toggleSection('servicos'))
-BtnOpenServicosMobile?.addEventListener('click', () => {
-    IndicatorSessionMobile.style.width = '0'
-    toggleSection('servicos')
-})
-
-// Bind mobile (usa top)
-setIndicatorEvents(BtnPaginaInicialMobile, 'home')
-setIndicatorEvents(BtnHablilidadesMobile, 'habilidades')
-setIndicatorEvents(BtnPerfilMobile, 'perfil')
-
-// Restaurar estilo do indicador quando clicar nos botões mobile
-const DOMBUTTOM = [BtnPaginaInicialMobile, BtnHablilidadesMobile, BtnPerfilMobile]
-
-DOMBUTTOM.forEach(btn => {
-    btn?.addEventListener('click', () => {
-        IndicatorSessionMobile.style.height = '1px'
-        IndicatorSessionMobile.style.width = '100px'
-    })
-})
-
-// Menu mobile
-BtnMenu?.addEventListener('click', () => {
-    BtnMenu.style.transition = '.4s ease-in-out'
-    SpanOpenMenuDois && (SpanOpenMenuDois.style.transition = '.4s ease-in-out')
-    SpanOpenMenuUm && (SpanOpenMenuUm.style.transition = '.4s ease-in-out')
-
-    MenuFloatMobile?.classList.toggle('MenuFloatMobileActivate')
-
-    BtnMenu.classList.toggle('Activate')
-    SpanOpenMenuDois?.classList.toggle('ActivateSpanUmMenuMobile')
-    SpanOpenMenuUm?.classList.toggle('ActivateSpanDoisMenuMobile')
-})
-
-// Inicializa indicadores
-animateIndicator(SessionIndicator, {
-    left: `${currentIndicator.left}px`,
-    width: `${currentIndicator.width}px`
-})
-
-animateIndicator(IndicatorSessionMobile, {
-    top: `${currentIndicator.top}px`,
-    height: '1px'
-})
-
-document.body.style.overflowY = 'auto'
-
-// ====== Animação do IndicatorSessionMobile (mobile) ======
-function PositionIndicatorSessionMobile(Button, Indicator, TopIndicator) {
-    Button.onclick = () => {
-        setTimeout(() => Indicator.style.width = '0', 0)
-        setTimeout(() => Indicator.style.top = `${TopIndicator}px`, 500)
-        setTimeout(() => Indicator.style.width = '100px', 1200)
-
-        OpenSeesionMobile(TopIndicator)
+    const controls = {
+        home: [$("LiHome"), $("BtnPaginaInicialMobile")],
+        habilidades: [$("LiHabilidades"), $("BtnHablilidadesMobile")],
+        perfil: [$("LiPerfil"), $("BtnPerfilMobile")],
+        servicos: [$("BtnServicos"), $("BtnOpenServicosMobile")]
     }
-}
 
-// Aplica a animação aos botões mobile
-PositionIndicatorSessionMobile(BtnPaginaInicialMobile, IndicatorSessionMobile, 45)
-PositionIndicatorSessionMobile(BtnHablilidadesMobile, IndicatorSessionMobile, 100)
-PositionIndicatorSessionMobile(BtnPerfilMobile, IndicatorSessionMobile, 153)
+    const indicatorPositions = {
+        home: { left: 0, width: 130, top: 45 },
+        habilidades: { left: 148, width: 118, top: 100 },
+        perfil: { left: 285, width: 66, top: 153 }
+    }
+
+    let active = "home"
+
+    function showSection(key) {
+        Object.values(sections).forEach(section => section?.classList.remove("OpenSection"))
+        sections[key]?.classList.add("OpenSection")
+        document.body.style.overflowY = key === "home" ? "auto" : "hidden"
+        active = key
+
+        const position = indicatorPositions[key]
+        if (position) {
+            if (desktopIndicator) {
+                desktopIndicator.style.left = `${position.left}px`
+                desktopIndicator.style.width = `${position.width}px`
+            }
+            if (mobileIndicator) {
+                mobileIndicator.style.top = `${position.top}px`
+                mobileIndicator.style.width = "100px"
+                mobileIndicator.style.height = "1px"
+            }
+        } else {
+            if (desktopIndicator) desktopIndicator.style.width = "0"
+            if (mobileIndicator) mobileIndicator.style.width = "0"
+        }
+
+        mobileMenu?.classList.remove("MenuFloatMobileActivate")
+        menuButton?.classList.remove("Activate")
+    }
+
+    Object.entries(controls).forEach(([key, elements]) => {
+        elements.forEach(element => element?.addEventListener("click", () => showSection(key)))
+    })
+
+    // Pré-visualização do indicador ao passar o mouse no menu desktop.
+    Object.entries(indicatorPositions).forEach(([key, position]) => {
+        const element = controls[key][0]
+        element?.addEventListener("mouseenter", () => {
+            if (!desktopIndicator || active === "servicos") return
+            desktopIndicator.style.left = `${position.left}px`
+            desktopIndicator.style.width = `${position.width}px`
+        })
+        element?.addEventListener("mouseleave", () => {
+            if (!desktopIndicator || active === "servicos") return
+            const current = indicatorPositions[active]
+            if (current) {
+                desktopIndicator.style.left = `${current.left}px`
+                desktopIndicator.style.width = `${current.width}px`
+            }
+        })
+    })
+
+    menuButton?.addEventListener("click", () => {
+        const opened = mobileMenu?.classList.toggle("MenuFloatMobileActivate")
+        menuButton.classList.toggle("Activate", Boolean(opened))
+        menuButton.setAttribute("aria-expanded", String(Boolean(opened)))
+    })
+
+    showSection("home")
+})
