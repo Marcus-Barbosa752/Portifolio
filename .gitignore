@@ -1,7 +1,10 @@
 .env
-.env.example
+.env.*
+!.env.example
+.venv/
 venv/
 __pycache__/
-Main.py
-Ip.py
-requirements.txt
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/
